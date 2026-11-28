@@ -4,6 +4,7 @@ import AppKit
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let monitor = ClipboardMonitor(settings: .shared)
     let updater = AppUpdater()
+    private lazy var statusMenu = StatusMenu(settings: .shared, updater: updater)
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         #if DEBUG
@@ -12,6 +13,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
         #endif
+        statusMenu.install()
         monitor.start()
         updater.start()
     }
@@ -21,12 +23,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        // SwiftUI rejects showSettingsWindow: sent from code ("use SettingsLink") but honours its own app-menu item.
-        guard let menu = NSApp.mainMenu?.items.first?.submenu,
-              let index = menu.items.firstIndex(where: { $0.keyEquivalent == "," })
-        else { return true }
-        NSApp.activate()
-        menu.performActionForItem(at: index)
+        showSettingsWindow()
         return true
     }
+}
+
+// SwiftUI rejects showSettingsWindow: sent from code ("use SettingsLink") but honours its own app-menu item.
+@MainActor
+func showSettingsWindow() {
+    guard let menu = NSApp.mainMenu?.items.first?.submenu,
+          let index = menu.items.firstIndex(where: { $0.keyEquivalent == "," })
+    else { return }
+    NSApp.activate()
+    menu.performActionForItem(at: index)
 }
