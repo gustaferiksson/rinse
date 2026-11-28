@@ -8,7 +8,7 @@
 
 Clears formatting from the text you copy, so it pastes in the style of the document you paste into.
 
-[Download](https://github.com/gustaferiksson/rinse/releases/latest) · [Install with Homebrew](#install) · Requires macOS 26
+[Website](https://rinse.gustaf.dev) · [Download](https://github.com/gustaferiksson/rinse/releases/latest) · [Install with Homebrew](#install) · Requires macOS 26
 
 </div>
 
